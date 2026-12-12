@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Maze — find the keys, dodge the guards, escape</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brandFlame" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Maze</h1>
+        <p>Find the keys. Dodge the guards. Reach the EXIT door.</p>
+      </div>
+    </div>
+    <div id="hud" aria-label="Run status">
+      <div class="chip"><span class="chipLabel">Level</span><span id="hudLevel">1 / 5</span></div>
+      <div class="chip"><span class="chipLabel">Time</span><span id="hudTime">0:00</span></div>
+      <div class="chip"><span class="chipLabel">Score</span><span id="hudScore">0</span></div>
+      <div class="chip"><span class="chipLabel">Steps</span><span id="hudSteps">0</span></div>
+      <div class="chip"><span class="chipLabel">Keys</span><span id="hudKeys">0 / 1</span></div>
+      <div class="chip"><span class="chipLabel">Lives</span><span id="hudLives">♥♥♥</span></div>
+      <div class="chip chipOil">
+        <span class="chipLabel">Lantern oil</span>
+        <span id="oilBar"><span id="oilFill"></span></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="stage">
+      <canvas id="gameCanvas" width="864" height="608"></canvas>
+      <div id="message" role="status"></div>
+      <div id="overlay">
+        <div id="overlayCard">
+          <h2 id="overlayTitle">Lantern Maze</h2>
+          <div id="overlayText"></div>
+          <div id="overlayButtons"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <h3>Explored map</h3>
+      <canvas id="minimap" width="272" height="196"></canvas>
+      <p id="objective">Objective: collect every golden key, then escape through the EXIT door.</p>
+      <ul id="legend">
+        <li><span class="swatch swPlayer"></span>You and your lantern</li>
+        <li><span class="swatch swGuard"></span>Guard — patrols, chases on sight</li>
+        <li><span class="swatch swKey"></span>Golden key — opens the EXIT door</li>
+        <li><span class="swatch swOil"></span>Oil flask — refills lantern light</li>
+        <li><span class="swatch swExit"></span>EXIT door — escape here</li>
+      </ul>
+      <h3>Controls</h3>
+      <ul id="controls">
+        <li><kbd>W A S D</kbd> / <kbd>←↑↓→</kbd> move</li>
+        <li><kbd>Click</kbd> a corridor to walk there</li>
+        <li><kbd>P</kbd> pause · <kbd>R</kbd> restart level · <kbd>M</kbd> mute</li>
+        <li><kbd>Enter</kbd> start / next level</li>
+      </ul>
+      <div id="panelButtons">
+        <button id="btnPause" type="button">Pause</button>
+        <button id="btnRestart" type="button">Restart level</button>
+        <button id="btnMute" type="button">Sound: on</button>
+      </div>
+      <p id="tip">Tip: your lantern burns oil as you explore. A dim lantern sees less — grab teal flasks, and use loops in the maze to shake off a chasing guard.</p>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
