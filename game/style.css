@@ -1,0 +1,179 @@
+/* style.css — Lantern Maze page layout: night-indigo stage, warm lantern
+   accents, HUD chips on top and an explored-map panel on the right. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 600px at 30% -10%, #2a3468 0%, transparent 60%),
+    radial-gradient(900px 500px at 95% 110%, #3a2a4e 0%, transparent 55%),
+    #0d1126;
+  color: #eef0ff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#app { max-width: 1240px; margin: 0 auto; padding: 14px 16px 20px; }
+
+#topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#brand { display: flex; align-items: center; gap: 12px; }
+
+#brandFlame {
+  width: 34px; height: 44px;
+  border: 3px solid #7a5a2e;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 62%, #ffe9a8 0%, #ffb84d 45%, #8a4b12 100%);
+  box-shadow: 0 0 26px rgba(255, 184, 77, 0.75);
+}
+
+#brand h1 { margin: 0; font-size: 30px; letter-spacing: 0.5px; color: #ffe9a8; }
+#brand p { margin: 2px 0 0; color: #b9c2ee; font-size: 14px; }
+
+#hud { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 74px; padding: 6px 10px;
+  background: rgba(28, 35, 72, 0.85);
+  border: 1px solid #3d4a8f;
+  border-radius: 10px;
+  font-weight: 700; font-size: 17px; color: #fff3d6;
+}
+
+.chipLabel {
+  font-size: 10px; font-weight: 600; letter-spacing: 1.2px;
+  text-transform: uppercase; color: #93a3e8;
+}
+
+#hudLives { color: #ff8fa0; letter-spacing: 2px; }
+#hudKeys { color: #ffd76a; }
+
+.chipOil { min-width: 118px; }
+#oilBar {
+  display: block; width: 96px; height: 10px; margin-top: 5px;
+  background: #141a38; border: 1px solid #3d4a8f; border-radius: 5px; overflow: hidden;
+}
+#oilFill {
+  display: block; height: 100%; width: 100%;
+  background: linear-gradient(90deg, #f59e0b, #ffd76a);
+  transition: width 0.25s linear;
+}
+
+#layout { display: flex; gap: 14px; align-items: flex-start; }
+
+#stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex; justify-content: center;
+  background: #11162e;
+  border: 1px solid #3d4a8f;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+#gameCanvas { display: block; max-width: 100%; height: auto; border-radius: 8px; cursor: pointer; }
+
+#message {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  max-width: 88%; padding: 8px 18px;
+  background: rgba(10, 13, 32, 0.88);
+  border: 1px solid rgba(255, 215, 106, 0.65);
+  border-radius: 999px;
+  color: #ffe9a8; font-weight: 600; font-size: 16px; text-align: center;
+  opacity: 0; transition: opacity 0.25s; pointer-events: none; white-space: nowrap;
+}
+#message.show { opacity: 1; }
+
+#overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(6, 8, 22, 0.42);
+  border-radius: 14px;
+}
+#overlay.hidden { display: none; }
+
+#overlayCard {
+  width: min(560px, 92%);
+  padding: 26px 32px 24px;
+  text-align: center;
+  background: rgba(17, 22, 48, 0.94);
+  border: 1px solid #ffd76a;
+  border-radius: 16px;
+  box-shadow: 0 0 44px rgba(255, 184, 77, 0.35);
+}
+
+#overlayTitle { margin: 0 0 10px; font-size: 36px; color: #ffe9a8; }
+#overlayText { color: #cfd7ff; font-size: 16px; line-height: 1.55; }
+#overlayText .statRow {
+  display: flex; justify-content: space-between; gap: 24px;
+  padding: 5px 6px; border-bottom: 1px dashed rgba(147, 163, 232, 0.35);
+}
+#overlayText .statRow b { color: #fff3d6; }
+#overlayText .howto { text-align: left; margin: 12px 0 4px; padding-left: 20px; }
+
+#overlayButtons { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+
+button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  padding: 10px 20px; border-radius: 10px;
+  border: 1px solid #ffd76a;
+  background: linear-gradient(180deg, #ffcf6a, #f5a623);
+  color: #3a2403;
+  box-shadow: 0 4px 16px rgba(245, 166, 35, 0.4);
+}
+button:hover { filter: brightness(1.07); }
+button.secondary {
+  background: rgba(28, 35, 72, 0.9); color: #ffe9a8; box-shadow: none;
+}
+
+#panel {
+  flex: 0 0 300px;
+  background: rgba(20, 26, 56, 0.88);
+  border: 1px solid #3d4a8f;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+#panel h3 {
+  margin: 6px 0 8px; font-size: 13px; letter-spacing: 1.4px;
+  text-transform: uppercase; color: #93a3e8;
+}
+#minimap {
+  display: block; width: 100%; height: auto;
+  background: #0b0f22; border: 1px solid #2c3870; border-radius: 10px;
+}
+#objective { color: #ffe9a8; font-size: 14.5px; line-height: 1.45; }
+
+#legend, #controls { list-style: none; margin: 0 0 10px; padding: 0; font-size: 14px; color: #cfd7ff; }
+#legend li, #controls li { margin: 6px 0; display: flex; align-items: center; gap: 9px; }
+
+.swatch { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 14px; border: 1px solid rgba(255,255,255,0.35); }
+.swPlayer { background: #f2e3c2; }
+.swGuard { background: #c22f3d; }
+.swKey { background: #ffd76a; }
+.swOil { background: #2dd4bf; }
+.swExit { background: #ff9d4d; border-radius: 3px; }
+
+kbd {
+  background: #232c4e; border: 1px solid #4b5680; border-bottom-width: 3px;
+  border-radius: 5px; padding: 1px 6px; font-size: 12.5px; color: #fff3d6;
+}
+
+#panelButtons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+#panelButtons button { padding: 8px 13px; font-size: 14px; }
+
+#tip { color: #93a3e8; font-size: 13.5px; line-height: 1.5; margin-bottom: 2px; }
+
+@media (max-width: 980px) {
+  #layout { flex-direction: column; }
+  #panel { flex: 1 1 auto; width: 100%; }
+}
